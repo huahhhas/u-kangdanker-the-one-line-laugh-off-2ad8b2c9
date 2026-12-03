@@ -14,8 +14,20 @@ import os
 
 ENTRY_LINE = "I told the GPS I was lost and it said, 'Finally, some honesty.'"
 
+# A one-liner must stay short enough to read in one breath; the house
+# judge caps entries at a single line, so guard the length explicitly.
+MAX_LINE_LENGTH = 200
+
 
 def main() -> None:
+    """Write the one-liner to the output path, exactly one line.
+
+    Refuses to write anything that is empty or over MAX_LINE_LENGTH so a
+    typo in ENTRY_LINE can never silently ship a broken entry.
+    """
+    assert 1 <= len(ENTRY_LINE) <= MAX_LINE_LENGTH, (
+        f"entry line must be 1-{MAX_LINE_LENGTH} chars, got {len(ENTRY_LINE)}"
+    )
     out_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     out_dir = os.path.dirname(out_path)
     if out_dir:
